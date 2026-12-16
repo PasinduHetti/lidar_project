@@ -258,12 +258,12 @@ The detector checks:
 
 The main result is the **detection rate**:
 
-$$
+```math
 \text{Detection rate}
 =
 \frac{\text{number of scenes in which a car is detected}}
 {\text{total number of scenes}}
-$$
+```
 
 Output figures:
 
