@@ -81,9 +81,9 @@ d = np.array([np.sin(theta), np.cos(theta)])
 
 A ray position is calculated by:
 
-\[
+$$
 \mathbf{r}(t)=t\mathbf{d}
-\]
+$$
 
 where:
 
@@ -92,15 +92,15 @@ where:
 
 A car edge is represented by:
 
-\[
+$$
 \mathbf{s}(u)=\mathbf{p}_1+u(\mathbf{p}_2-\mathbf{p}_1)
-\]
+$$
 
 The program finds values of `t` and `u` that solve:
 
-\[
+$$
 t\mathbf{d}=\mathbf{p}_1+u(\mathbf{p}_2-\mathbf{p}_1)
-\]
+$$
 
 The ray hits the car only if:
 
@@ -111,9 +111,9 @@ The ray hits the car only if:
 
 The final hit coordinate is:
 
-\[
+$$
 (x,y)=t(\sin(\theta),\cos(\theta))
-\]
+$$
 
 This is exact ray-casting based on geometry. The code does not actually emit or receive light.
 
@@ -210,9 +210,9 @@ Stage 2 creates three types of points:
 
 The estimate includes random Gaussian noise:
 
-\[
+$$
 \sigma=\sigma_0+kD
-\]
+$$
 
 where:
 
@@ -258,12 +258,12 @@ The detector checks:
 
 The main result is the **detection rate**:
 
-\[
+$$
 \text{Detection rate}
 =
 \frac{\text{number of scenes in which a car is detected}}
 {\text{total number of scenes}}
-\]
+$$
 
 Output figures:
 
@@ -287,9 +287,9 @@ The stage:
 3. Finds a threshold for every test distance.
 4. Fits an adaptive threshold:
 
-\[
+$$
 T(D)=a+bD
-\]
+$$
 
 5. Tests fixed and adaptive thresholds on 1000 new scenes.
 6. Uses 95% confidence intervals to show uncertainty.
