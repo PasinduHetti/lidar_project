@@ -6,6 +6,34 @@ The project is mainly for learning and experiments. It is not a real physical Li
 
 ---
 
+## Academic Basis and Attribution
+
+This educational project is based on the defense concept presented in:
+
+Yan Zhang, Zihao Liu, Yi Zhu, and Chenglin Miao, "Towards Real-Time Defense against Object-Based LiDAR Attacks in Autonomous Driving," *CCS '25*, 2025.
+
+- **Paper:** <https://doi.org/10.1145/3719027.3765227>
+
+The paper proposes a real-time defense for three-dimensional LiDAR point clouds using a transformer-based generative model to estimate the surface of a hidden vehicle and remove points associated with adversarial objects. This repository is a **simplified 2D implementation** of that idea:
+
+- It uses mathematical ray casting instead of a physical or 3D LiDAR sensor.
+- It uses synthetic adversarial point clusters instead of real object-based attacks.
+- It represents the paper's generative surface estimate with a noisy outline of the simulated car.
+- It uses a simple geometric car detector instead of a real LiDAR object detection model.
+- It uses Monte Carlo experiments instead of the KITTI, CARLA, and real-world evaluations described in the paper.
+
+The implementation also evaluates a distance-adaptive threshold:
+
+$$
+T(D)=a+bD
+$$
+
+Here, `D` is the distance to the vehicle and `T` is the threshold used to remove points far from the estimated surface. This formula was fitted experimentally for this 2D simulation and is an extension, not a claim that the 2025 paper uses exactly this rule.
+
+These numerical results demonstrate and study the proposed defense idea. They are not a reproduction of the paper's real-world performance measurements.
+
+The paper PDF does not need to be committed to this Git repository. The DOI link above preserves attribution and gives readers the authoritative source.
+
 ## What is a LiDAR?
 
 LiDAR is a sensor that measures distances using laser beams.
@@ -47,6 +75,16 @@ The simulation uses a two-dimensional top-down view.
 - All distances are in metres.
 - The car is a rectangle in the horizontal plane.
 - The rear face of the car is placed at distance `D`.
+
+In this project, `D` is the distance to the target vehicle, `T` is the distance
+threshold used by the defense filter, and ray parameter `t` is the distance
+from the sensor along a specific ray. These values serve different purposes:
+
+```text
+D = distance to the target vehicle
+T = maximum allowed distance from the estimated vehicle surface
+t = position along one mathematical ray
+```
 
 For example:
 
