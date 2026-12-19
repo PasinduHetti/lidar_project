@@ -1,12 +1,12 @@
 """
 run_all.py  --  run the whole project with ONE command:   python run_all.py
 
-It runs stage1.py ... stage5.py one after another and saves all figures in
+It runs stage1.py ... stage6.py one after another and saves all figures in
 the results/ folder. No windows pop up (the figures are only saved), so it
 does not stop and wait for you to close them.
 
 Options:
-    python run_all.py          run stages 1-5  (stages 4 and 5 take several minutes)
+    python run_all.py          run stages 1-6  (stages 4-6 may take several minutes)
     python run_all.py 3        run only stages 1 to 3
 """
 
@@ -15,7 +15,10 @@ import subprocess
 import sys
 import time
 
-last = int(sys.argv[1]) if len(sys.argv) > 1 else 5
+last = int(sys.argv[1]) if len(sys.argv) > 1 else 6
+if not 1 <= last <= 6:
+    raise SystemExit("Stage number must be between 1 and 6.")
+
 os.makedirs("results", exist_ok=True)
 env = dict(os.environ, MPLBACKEND="Agg")      # save figures, do not open windows
 

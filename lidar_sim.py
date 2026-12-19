@@ -177,3 +177,10 @@ def detect(cloud, min_pts=8, w_range=(1.5, 2.2), max_depth=5.0):
     w = cloud[:, 0].max() - cloud[:, 0].min()    # width of the group
     h = cloud[:, 1].max() - cloud[:, 1].min()    # depth of the group
     return (w_range[0] <= w <= w_range[1]) and (h <= max_depth)
+
+### This method is used only in stage6.py
+def defend_with_trigger(cloud, est, T, **detector_kwargs):
+    if detect(cloud, **detector_kwargs):
+        return True, False                       # found without defense
+    cleaned = filter_points(cloud, est, T)       # not found: filter, look again
+    return detect(cleaned, **detector_kwargs), True    

@@ -192,8 +192,9 @@ As the distance `D` increases, the rays spread farther apart and fewer rays hit 
 | `stage3.py` | Tests the defense filter and car detector. |
 | `stage4.py` | Performs Monte Carlo and statistical experiments. |
 | `stage5.py` | Studies sensitivity to noise and surface resolution. |
+| `stage6.py` | Compares always-on and trigger-based defense policies. |
 | `animate_stage1.py` | Creates an animation of the Stage 1 simulation. |
-| `run_all.py` | Runs several stage scripts in sequence. |
+| `run_all.py` | Runs the stage scripts in sequence. |
 
 ---
 
@@ -382,6 +383,23 @@ Output figures:
 
 ---
 
+## Stage 6: Trigger-Based Defense
+
+**File:** `stage6.py`
+
+Stage 6 compares two ways of applying the defense:
+
+1. **Always-on:** filter every scene before running the detector.
+2. **Trigger-based:** run the detector first and filter only if the detector finds no car.
+
+The stage evaluates both policies for clean cars and cars with synthetic adversarial points. It also measures how often the trigger activates the filter.
+
+Output figures:
+
+- `results/fig14_trigger.png`
+
+---
+
 ## Animation
 
 **File:** `animate_stage1.py`
@@ -426,6 +444,7 @@ stage2.py
 stage3.py
 stage4.py
 stage5.py
+stage6.py
 animate_stage1.py
 ```
 
@@ -435,7 +454,7 @@ animate_stage1.py
 python run_all.py 3
 ```
 
-Stages 4 and 5 may take several minutes because they run many random scenes.
+Stages 4 to 6 may take several minutes because they run many random scenes.
 
 ### 5. Run one stage directly
 
@@ -445,6 +464,7 @@ python stage2.py
 python stage3.py
 python stage4.py
 python stage5.py
+python stage6.py
 ```
 
 All saved figures are placed in the `results/` folder.
